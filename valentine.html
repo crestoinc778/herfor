@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aarushi — From Aaron</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+  <text y='0.9em' font-size='90'>🌸</text>
+</svg>">
+
+<style>
+:root{
+  --skyTop:#1b0c2e;
+  --skyBottom:#4b1c3d;
+  --horizon:#ffcf8a;
+  --grass1:#143d2b;
+  --grass2:#0f2a1e;
+  --petal:#c9184a;
+  --soft:#ffb3c1;
+  --gold:#f5c77a;
+  --text:#f8f9fa;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:Georgia,serif;
+}
+
+body{
+  margin:0;
+  color:var(--text);
+  overflow-x:hidden;
+  background:linear-gradient(var(--skyTop),var(--skyBottom));
+}
+
+/* SKY + LIGHT */
+.sky-glow{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 50% 70%, rgba(255,207,138,.25), transparent 60%);
+  pointer-events:none;
+  z-index:-2;
+}
+
+/* GROUND */
+.ground{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  height:45vh;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,.08), transparent 40%),
+    linear-gradient(var(--grass1),var(--grass2));
+  z-index:-1;
+}
+
+/* FOREGROUND GRASS */
+.foreground{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  height:120px;
+  background:
+    linear-gradient(transparent, rgba(0,0,0,0.25)),
+    repeating-linear-gradient(
+      100deg,
+      rgba(20,60,40,0.9) 0px,
+      rgba(20,60,40,0.9) 6px,
+      rgba(10,30,20,0.9) 10px,
+      rgba(10,30,20,0.9) 14px
+    );
+  pointer-events:none;
+  z-index:3;
+}
+
+/* HEADER */
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+}
+
+h1{
+  font-size:clamp(2.8rem,7vw,4.5rem);
+  color:var(--soft);
+  animation:fadeIn 2s ease forwards;
+}
+
+p{
+  max-width:720px;
+  margin:1.2rem auto;
+  line-height:1.8;
+  opacity:.9;
+}
+
+/* GARDEN SECTION */
+section.garden{
+  padding:6rem 1.5rem 12rem;
+  animation:breeze 18s ease-in-out infinite alternate;
+}
+
+.flowers{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:5rem 3rem;
+  align-items:end;
+}
+
+/* FLOWER */
+.flower{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  cursor:pointer;
+  animation:sway 6s ease-in-out infinite alternate;
+}
+
+/* STEM */
+.stem{
+  width:6px;
+  height:90px;
+  background:linear-gradient(#1f6f4a,#134e35);
+  border-radius:3px;
+}
+
+/* BLOOM */
+.bloom{
+  position:relative;
+  width:220px;
+  height:220px;
+}
+
+.petal{
+  position:absolute;
+  bottom:50%;
+  left:50%;
+  width:66px;
+  height:140px;
+  background:radial-gradient(circle at top,#ffd6e0,var(--petal));
+  border-radius:60% 60% 40% 40%;
+  transform-origin:bottom center;
+  transform:
+    translateX(-50%)
+    rotate(calc(var(--i)*36deg))
+    scaleY(0.05);
+  animation:bloom 3s cubic-bezier(.22,1,.36,1) forwards;
+  animation-delay:calc(1.5s + var(--i)*0.12s);
+  filter:drop-shadow(0 0 14px rgba(201,24,74,.4));
+}
+
+.center{
+  position:absolute;
+  bottom:50%;
+  left:50%;
+  width:42px;
+  height:42px;
+  background:radial-gradient(circle,#ffd966,#cfa33b);
+  border-radius:50%;
+  transform:translate(-50%,50%) scale(0);
+  animation:centerPop 1.2s ease forwards;
+  animation-delay:3.2s;
+}
+
+/* VARIANTS */
+.ghost .petal{
+  background:radial-gradient(circle at top,#f8f9fa,#adb5bd);
+}
+.bat .petal{
+  background:radial-gradient(circle at top,#2b2b2b,#000);
+}
+
+/* LABEL */
+.label{
+  margin-top:1.5rem;
+  text-align:center;
+  max-width:220px;
+}
+.label h3{
+  color:var(--soft);
+  margin:.3rem 0;
+}
+.label p{
+  font-size:.95rem;
+  opacity:.8;
+}
+
+/* AMBIENT */
+@keyframes sway{
+  from{transform:translateY(0)}
+  to{transform:translateY(-6px)}
+}
+@keyframes breeze{
+  from{transform:translateY(0)}
+  to{transform:translateY(-6px)}
+}
+
+/* BLOOM ANIM */
+@keyframes bloom{
+  to{
+    transform:
+      translateX(-50%)
+      rotate(calc(var(--i)*36deg))
+      scaleY(1);
+  }
+}
+@keyframes centerPop{
+  to{transform:translate(-50%,50%) scale(1);}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:1.2rem;
+  animation:fall linear forwards;
+  opacity:.5;
+  pointer-events:none;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+
+/* FIREFLIES */
+.firefly{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:radial-gradient(circle,#ffe8a3,rgba(255,232,163,.1));
+  border-radius:50%;
+  opacity:0;
+  animation:drift linear infinite, glow 2.5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes drift{
+  from{transform:translateY(100vh)}
+  to{transform:translateY(-20vh)}
+}
+@keyframes glow{
+  0%,100%{opacity:.1}
+  50%{opacity:.9}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .bloom{width:180px;height:180px}
+  .petal{width:56px;height:120px}
+  .stem{height:70px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky-glow"></div>
+<div class="ground"></div>
+
+<header>
+  <div>
+    <h1>Aarushi</h1>
+    <p>
+      I wanted this to feel alive.  
+      Something you could step into.  
+      — Aaron
+    </p>
+  </div>
+</header>
+
+<section class="garden">
+  <div class="flowers">
+
+    <!-- FLOWER TEMPLATE (10 PETALS EACH) -->
+    <div class="flower">
+      <div class="bloom">
+        <div class="petal" style="--i:0"></div><div class="petal" style="--i:1"></div>
+        <div class="petal" style="--i:2"></div><div class="petal" style="--i:3"></div>
+        <div class="petal" style="--i:4"></div><div class="petal" style="--i:5"></div>
+        <div class="petal" style="--i:6"></div><div class="petal" style="--i:7"></div>
+        <div class="petal" style="--i:8"></div><div class="petal" style="--i:9"></div>
+        <div class="center"></div>
+      </div>
+      <div class="stem"></div>
+      <div class="label">
+        <h3>Middlemist Red</h3>
+        <p>Almost impossible to find.</p>
+      </div>
+    </div>
+
+    <div class="flower ghost">
+      <div class="bloom">
+        <div class="petal" style="--i:0"></div><div class="petal" style="--i:1"></div>
+        <div class="petal" style="--i:2"></div><div class="petal" style="--i:3"></div>
+        <div class="petal" style="--i:4"></div><div class="petal" style="--i:5"></div>
+        <div class="petal" style="--i:6"></div><div class="petal" style="--i:7"></div>
+        <div class="petal" style="--i:8"></div><div class="petal" style="--i:9"></div>
+        <div class="center"></div>
+      </div>
+      <div class="stem"></div>
+      <div class="label">
+        <h3>Ghost Orchid</h3>
+        <p>Quiet. Rare. Unforgettable.</p>
+      </div>
+    </div>
+
+    <div class="flower">
+      <div class="bloom">
+        <div class="petal" style="--i:0"></div><div class="petal" style="--i:1"></div>
+        <div class="petal" style="--i:2"></div><div class="petal" style="--i:3"></div>
+        <div class="petal" style="--i:4"></div><div class="petal" style="--i:5"></div>
+        <div class="petal" style="--i:6"></div><div class="petal" style="--i:7"></div>
+        <div class="petal" style="--i:8"></div><div class="petal" style="--i:9"></div>
+        <div class="center"></div>
+      </div>
+      <div class="stem"></div>
+      <div class="label">
+        <h3>Juliet Rose</h3>
+        <p>Patience turned into beauty.</p>
+      </div>
+    </div>
+
+    <div class="flower bat">
+      <div class="bloom">
+        <div class="petal" style="--i:0"></div><div class="petal" style="--i:1"></div>
+        <div class="petal" style="--i:2"></div><div class="petal" style="--i:3"></div>
+        <div class="petal" style="--i:4"></div><div class="petal" style="--i:5"></div>
+        <div class="petal" style="--i:6"></div><div class="petal" style="--i:7"></div>
+        <div class="petal" style="--i:8"></div><div class="petal" style="--i:9"></div>
+        <div class="center"></div>
+      </div>
+      <div class="stem"></div>
+      <div class="label">
+        <h3>Black Bat Flower</h3>
+        <p>Beautiful because it’s different.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="foreground"></div>
+
+<footer style="text-align:center;opacity:.6;padding:4rem 2rem;">
+  Made by Aaron, for Aarushi.
+</footer>
+
+<script>
+/* REBLOOM ON TAP */
+document.querySelectorAll(".flower").forEach(f=>{
+  f.addEventListener("click",()=>{
+    f.querySelectorAll(".petal,.center").forEach(el=>{
+      el.style.animation="none";
+      el.offsetHeight;
+      el.style.animation="";
+    });
+  });
+});
+
+/* HEARTS */
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=4+Math.random()*3+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+setInterval(heart,700);
+
+/* FIREFLIES */
+function firefly(){
+  const f=document.createElement("div");
+  f.className="firefly";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDuration=12+Math.random()*10+"s";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),25000);
+}
+setInterval(firefly,900);
+</script>
+
+</body>
+</html>
